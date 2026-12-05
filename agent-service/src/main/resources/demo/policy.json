@@ -1,0 +1,12 @@
+{
+  "maxRiskScore": 60,
+  "blockOnCritical": true,
+  "blockIfP0ConsumerAffected": true,
+  "blockP0RpsThreshold": 50,
+  "requiredEvidence": [
+    "diff_specs",
+    "find_consumers",
+    "replay_samples",
+    "get_release_policy"
+  ]
+}

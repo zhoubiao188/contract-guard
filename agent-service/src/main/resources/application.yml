@@ -1,0 +1,30 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: contract-guard-agent
+  jackson:
+    default-property-inclusion: non_null
+
+contractguard:
+  agent:
+    max-steps: 8
+    step-delay-ms: 80
+  llm:
+    mode: mock
+    base-url: https://api.openai.com/v1
+    api-key: ""
+    model: gpt-4o-mini
+    temperature: 0.2
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    root: INFO
+    com.contractguard: INFO

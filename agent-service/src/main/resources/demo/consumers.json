@@ -1,0 +1,85 @@
+{
+  "source": "服务网格遥测 + 网关访问日志（脱敏导出）",
+  "generatedAt": "2026-12-04T23:10:00Z",
+  "consumers": [
+    {
+      "service": "checkout-web",
+      "team": "交易前端",
+      "criticality": "P0",
+      "rps": 86,
+      "owner": "@checkout-web",
+      "endpoints": [
+        {
+          "endpoint": "POST /api/v1/orders",
+          "writes": ["customerId", "items[].sku", "items[].qty", "couponCode"]
+        },
+        {
+          "endpoint": "GET /api/v1/orders/{orderId}",
+          "reads": ["orderId", "status", "totalAmount"]
+        },
+        {
+          "endpoint": "POST /api/v1/orders/{orderId}/cancel",
+          "writes": ["reason"]
+        }
+      ]
+    },
+    {
+      "service": "mobile-app",
+      "team": "移动端",
+      "criticality": "P0",
+      "rps": 158,
+      "owner": "@mobile-app",
+      "endpoints": [
+        {
+          "endpoint": "POST /api/v1/orders",
+          "writes": ["customerId", "items[].sku", "items[].qty"]
+        },
+        {
+          "endpoint": "GET /api/v1/orders/{orderId}",
+          "reads": ["orderId", "status", "totalAmount"]
+        },
+        {
+          "endpoint": "GET /api/v1/orders",
+          "reads": ["total", "items[].orderId", "items[].status"]
+        }
+      ]
+    },
+    {
+      "service": "merchant-console",
+      "team": "商家后台",
+      "criticality": "P1",
+      "rps": 32,
+      "owner": "@merchant-console",
+      "endpoints": [
+        {
+          "endpoint": "GET /api/v1/orders",
+          "reads": ["total", "items[].orderId", "items[].status"]
+        },
+        {
+          "endpoint": "GET /api/v1/orders/{orderId}",
+          "reads": ["orderId", "status"]
+        },
+        {
+          "endpoint": "DELETE /api/v1/orders/{orderId}"
+        },
+        {
+          "endpoint": "POST /api/v1/orders/{orderId}/refund",
+          "writes": ["amount", "reason"]
+        }
+      ]
+    },
+    {
+      "service": "data-sync",
+      "team": "数据平台",
+      "criticality": "P2",
+      "rps": 12,
+      "owner": "@data-sync",
+      "endpoints": [
+        {
+          "endpoint": "GET /api/v1/orders",
+          "reads": ["total", "items[].orderId"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "source": "网关访问日志脱敏抽样",
+  "window": "2026-12-04 20:00 - 21:00",
+  "samples": [
+    {
+      "id": "s-001",
+      "consumer": "checkout-web",
+      "method": "POST",
+      "path": "/api/v1/orders",
+      "headers": {"Content-Type": "application/json"},
+      "query": {},
+      "body": {
+        "customerId": "C-1001",
+        "items": [{"sku": "SKU-100", "qty": 2}],
+        "couponCode": "NEW20"
+      }
+    },
+    {
+      "id": "s-002",
+      "consumer": "mobile-app",
+      "method": "POST",
+      "path": "/api/v1/orders",
+      "headers": {"Content-Type": "application/json"},
+      "query": {},
+      "body": {
+        "customerId": "C-2002",
+        "items": [{"sku": "SKU-200", "qty": 1}]
+      }
+    },
+    {
+      "id": "s-003",
+      "consumer": "checkout-web",
+      "method": "POST",
+      "path": "/api/v1/orders/O-1001/cancel",
+      "headers": {"Content-Type": "application/json"},
+      "query": {},
+      "body": {"reason": "地址填错"}
+    },
+    {
+      "id": "s-004",
+      "consumer": "merchant-console",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "headers": {},
+      "query": {"status": "CANCELLED", "page": 1},
+      "body": null
+    },
+    {
+      "id": "s-005",
+      "consumer": "mobile-app",
+      "method": "GET",
+      "path": "/api/v1/orders/O-2002",
+      "headers": {},
+      "query": {},
+      "body": null
+    },
+    {
+      "id": "s-006",
+      "consumer": "data-sync",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "headers": {},
+      "query": {"page": 2, "pageSize": 100},
+      "body": null
+    }
+  ]
+}
