@@ -11,6 +11,8 @@
 >
 > 规则引擎负责判定，Agent 负责解释。破坏性变更、下游影响面、真实流量回放，一条可回放的时间线全部说清楚。
 
+CSDN 实战文章：[接口改了一个字段，三个下游全挂了：Spring Boot 3 + Spring Cloud + React 做一个「契约变更守卫」Agent](https://blog.csdn.net/qwe86314/article/details/171900906)
+
 ![ContractGuard 控制台](docs/screenshot-top.jpg)
 
 ## 这不是「把 Swagger diff 贴给大模型」
